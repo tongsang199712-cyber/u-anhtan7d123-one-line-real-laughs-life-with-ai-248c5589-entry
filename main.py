@@ -9,12 +9,13 @@ Gate: UTF-8 text, 1-140 characters, not only whitespace.
 
 import os
 
-ENTRY = "My AI can write a poem, debug my code, and plan my wedding \u2014 but it still needs me to click 'I'm not a robot' for it."
+ENTRY = "My AI writes my poems, debugs my code, planned my wedding \u2014 and still needs me to swear I'm not a robot for it."
+MAX_CHARS = 140
 
 
 def main() -> None:
     text = ENTRY.strip()
-    assert 1 <= len(text) <= 140, len(text)
+    assert 1 <= len(text) <= MAX_CHARS, len(text)
     assert text and not text.isspace()
     text.encode("utf-8")
     assert "\n" not in text
