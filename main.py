@@ -30,8 +30,17 @@ def check_gate(text: str) -> str:
     cleaned = text.strip()
     if not cleaned:
         raise ValueError("entry must not be empty or only whitespace")
+    # The contest gate reads /output/entry.txt as exactly one line:
+    # a single embedded "\n" or "\r" would split the joke across
+    # lines and fail the one-line rule, so reject them explicitly
+    # here instead of letting them slip through to the file.
     if "\n" in cleaned or "\r" in cleaned:
         raise ValueError("entry must stay on a single line")
+    # Belt-and-braces: after the checks above the text must still be
+    # non-blank and free of line breaks. This guards against future
+    # edits that weaken the branches above.
+    assert cleaned.strip() == cleaned and cleaned
+    assert "\n" not in cleaned and "\r" not in cleaned
     if len(cleaned) > LIMIT:
         raise ValueError(f"entry is {len(cleaned)} chars, limit is {LIMIT}")
     # Encoding eagerly here means a bad string fails before any file
