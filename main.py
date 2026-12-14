@@ -2,14 +2,15 @@
 
 Judge order: a recognisable daily-life-with-an-assistant moment first,
 then an unexpected turn that lands on one reading, freshness, tightness,
-and truth to the experience. The reversal here: the all-capable AI still
-needs its human to pass the CAPTCHA and vouch that a human is involved.
+and truth to the experience. The reversal here is a role swap: the AI
+was meant to save its human time, but the human now feeds it context,
+proofreads its output, and praises it like a helper being helped.
 Gate: UTF-8 text, 1-140 characters, not only whitespace.
 """
 
 import os
 
-ENTRY = "My AI writes my poems, debugs my code, planned my wedding \u2014 and still needs me to swear I'm not a robot for it."
+ENTRY = "My AI was meant to save me time \u2014 now I'm feeding it context, proofreading its homework, and saying 'great job' when it tries."
 MAX_CHARS = 140
 
 
